@@ -47,7 +47,11 @@ describe('iD.units', function() {
     describe('dmsCoordinatePair', function() {
         it('formats coordinate pair', function () {
             var result = iD.dmsCoordinatePair([90 + 0.5/3600, 45]);
-            expect(result).toEqual('45°N, 90°0′1″E');
+            expect(result).toEqual('45°N, 90°0′0.5″E');
+        });
+        it('displays one decimal place for whole seconds', function () {
+            var result = iD.dmsCoordinatePair([90 + 1/3600, 45]);
+            expect(result).toEqual('45°N, 90°0′1.0″E');
         });
         it('formats 0°', function () {
             var result = iD.dmsCoordinatePair([0, 0]);

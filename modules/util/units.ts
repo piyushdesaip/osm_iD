@@ -127,8 +127,8 @@ function displayCoordinate(deg: number, pos: string, neg: string) {
     // in order to mitigate precision errors after calculating, round two time
     // 0.499999… => 0.5
     var fix = roundToDecimal(sec, 8);
-    // 0.5 => 1
-    var secRounded = roundToDecimal(fix, 0);
+    // 0.5 => 0.5
+    var secRounded = roundToDecimal(fix, 1);
 
     if (secRounded === 60) {
         secRounded = 0;
@@ -148,7 +148,10 @@ function displayCoordinate(deg: number, pos: string, neg: string) {
             }) : '') +
         (secRounded !== 0 ?
             t('units.arcseconds', {
-                quantity: secRounded.toLocaleString(locale)
+                quantity: secRounded.toLocaleString(locale, {
+                    minimumFractionDigits: 1,
+                    maximumFractionDigits: 1
+                })
             }) : '' );
 
     if (deg === 0) {
